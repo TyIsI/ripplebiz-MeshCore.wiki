@@ -34,6 +34,10 @@ CMD_SEND_SELF_ADVERT (7)
 
 App sends for radio to send an Advertisement packet. (optional byte param value 1, to send flood-mode, otherwise sends zero-hop). Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
 
+CMD_SET_ADVERT_NAME (8)
+
+App sends to update the name for this node, as used in the advertisement packets. Request includes the new name (remainder of frame). Responds with RESP_CODE_OK(0)
+
 CMD_SYNC_NEXT_MESSAGE (10)
 
 App sends to get the next text message from the radio's message queue. (these can queue up even while the app is disconnected) If queue is empty, there is no response. Otherwise, either a RESP_CODE_CONTACT_MSG_RECV(7) or RESP_CODE_CHANNEL_MSG_RECV(8) is returned. After processing these, the app would typically send another CMD_SYNC_NEXT_MESSAGE request to pull the next from queue, etc. Also, app should send this request upon getting the _push_ notification PUSH_CODE_MSG_WAITING(0x83).
@@ -57,6 +61,14 @@ These can be pushed to the app at any time:
 * PUSH_CODE_PATH_UPDATED (0x81)  - sent when a contact has received a new path. Includes 32-byte public key of node. (trigger contacts sync flow, as above)
 * PUSH_CODE_SEND_CONFIRMED (0x82)  - sent when a matching message ACK is received. Includes 32-byte ACK code, and 32-byte round-trip time in milliseconds.
 * PUSH_CODE_MSG_WAITING (0x83)  - sent when a new text message has been received. App should trigger the flow mentioned with the CMD_SYNC_NEXT_MESSAGE request.
+
+## Frame Formats/Structures
+
+`CMD_APP_START`
+`code: byte  (constant: 1)`
+`app_ver: byte`
+`reserved: bytes(6)`
+`app_name: varchar  (remainder of frame)`
 
 
 
