@@ -64,6 +64,8 @@ These can be pushed to the app at any time:
 
 ## Frame Formats/Structures
 
+NOTE: all uint32 values are Little Endian!
+
 ```
 CMD_APP_START {
   code: byte,     // constant: 1
@@ -85,4 +87,100 @@ RESP_CODE_SELF_INFO {
 }
 ```
 
+```
+CMD_GET_CONTACTS {
+  code: byte,   // constant 4
+  (optional) since: uint32,   // the last contact.lastmod value already received
+}
+```
 
+```
+RESP_CODE_CONTACTS_START {
+  code: byte,   // constant 2
+  count: uint32    // total number of contacts
+}
+```
+
+```
+RESP_CODE_CONTACT {
+  code: byte,    // constant 3
+  public_key: bytes(32),
+  type: byte,   // one of ADV_TYPE_*
+  flags: byte,
+  out_path_len: signed-byte,
+  out_path: bytes(64),
+  name: chars(32),    // null terminated
+  last_advert: uint32,
+  lastmod: uint32     // used for next 'since' param to CMD_GET_CONTACTS
+}
+```
+
+```
+CMD_SET_DEVICE_TIME {
+  code: byte,   // constant 6
+  epoch_secs: uint32
+}
+```
+
+```
+CMD_SEND_SELF_ADVERT {
+  code: byte,   // constant 7
+  (optional) type: byte,   // 1 = flood, 0 = zero-hop (default)
+}
+```
+
+```
+CMD_SET_ADVERT_NAME {
+  code: byte,   // constant 8
+  name: varchar   // remainder of frame
+}
+```
+
+```
+CMD_ADD_UPDATE_CONTACT {
+  code: byte,   // constant 9
+  public_key: bytes(32),
+  type: byte,   // one of ADV_TYPE_*
+  flags: byte,
+  out_path_len: signed-byte,
+  out_path: bytes(64),
+  name: chars(32),    // null terminated
+  last_advert: uint32
+}
+```
+
+```
+CMD_SEND_TXT_MSG {
+  code: byte,   // constant 2
+  attempt_and_type: byte,
+  pubkey_prefix: bytes(6),     // just first 6 bytes of recipient contact's public key
+  text: varchar    // remainder of frame  
+}
+```
+
+```
+RESP_CODE_SENT {
+  code: byte,   // constant 6
+  type: byte,    // how it was sent: 1 = flood, 0 = direct
+  expected_ack_code: bytes(4)
+}
+```
+
+```
+PUSH_CODE_SEND_CONFIRMED {
+  code: byte,     // constant 0x82
+  ack_code: bytes(4),
+  round_trip: uint32   // milliseconds
+}
+```
+
+```
+RESP_CODE_CONTACT_MSG_RECV {
+  code: byte,   // constant 7
+  pubkey_prefix: bytes(6),     // just first 6 bytes of sender's public key
+  path_len: byte,     // 0xFF if was sent direct, otherwise hop count for flood-mode
+  txt_type: byte,     // one of TXT_TYPE_*  (0 = plain)
+  sender_timestamp: uint32,
+  text: varchar    // remainder of frame  
+}
+```
