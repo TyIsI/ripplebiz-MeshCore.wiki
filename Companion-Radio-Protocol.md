@@ -66,13 +66,23 @@ These can be pushed to the app at any time:
 
 ```
 CMD_APP_START {
-  code: byte,     // (constant: 1)
+  code: byte,     // constant: 1
   app_ver: byte,
   reserved: bytes(6),
-  app_name: varchar   // (remainder of frame) 
+  app_name: varchar   // remainder of frame 
 }
 ```
 
-
+```
+RESP_CODE_SELF_INFO {
+  code: byte,   // constant: 5
+  type: byte,   // one of ADV_TYPE_*
+  reserved1: byte,
+  reserved2: byte,
+  public_key: bytes(32),
+  device_loc: bytes(12),   // future (not used as yet)
+  name: varchar   // remainder of frame
+}
+```
 
 
