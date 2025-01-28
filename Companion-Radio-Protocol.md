@@ -22,4 +22,31 @@ CMD_GET_CONTACTS (4)
 
 The app sends this request to sync the contacts list. Optionally can encode a 32-bit 'since' param, where radio will only return contacts which have been modified _since_ that timestamp. The radio will send a sequence of frames: RESP_CODE_CONTACTS_START(2), RESP_CODE_CONTACT(3) .. {for each modified/new contact}, RESP_CODE_END_OF_CONTACTS(4).
 
+CMD_GET_DEVICE_TIME (5)
+
+App sends this to receive the clock (as epoch secs, UTC) on the device. Responds with RESP_CODE_OK(0) + 32-bit unsigned value.
+
+CMD_SET_DEVICE_TIME (6)
+
+App sends this (with 32-bit unsigned param) to set the clock on the device. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
+
+CMD_SEND_SELF_ADVERT (7)
+
+App sends for radio to send an Advertisement packet. (optional byte param value 1, to send flood-mode, otherwise sends zero-hop). Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
+
+CMD_SYNC_NEXT_MESSAGE (10)
+
+App sends to get the next text message from the radio's message queue. (these can queue up even while the app is disconnected) If queue is empty, there is no response. Otherwise, either a RESP_CODE_CONTACT_MSG_RECV(7) or RESP_CODE_CHANNEL_MSG_RECV(8) is returned. After processing these, the app would typically send another CMD_SYNC_NEXT_MESSAGE request to pull the next from queue, etc. Also, app should send this request upon getting the _push_ notification PUSH_CODE_MSG_WAITING(0x83).
+
+CMD_ADD_UPDATE_CONTACT (9)
+
+App sends this either to modify a contact or add a new one. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
+
+CMD_SEND_TXT_MSG (2)
+
+App sends to radio for a text message send to a given contact. (DM) Responds with RESP_CODE_SENT(6) + a 32-bit 'expected ACK' code, or RESP_CODE_ERR(1)
+
+CMD_SEND_CHANNEL_TXT_MSG (3)
+
+App sends to radio to send flood-mode text message to a channel.  Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
 
