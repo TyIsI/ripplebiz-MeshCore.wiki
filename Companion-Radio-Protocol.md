@@ -64,12 +64,14 @@ These can be pushed to the app at any time:
 
 ## Frame Formats/Structures
 
-`CMD_APP_START {
+```
+CMD_APP_START {
   code: byte,     // (constant: 1)
   app_ver: byte,
   reserved: bytes(6),
   app_name: varchar   // (remainder of frame) 
-}`
+}
+```
 
 
 
