@@ -152,7 +152,8 @@ CMD_ADD_UPDATE_CONTACT {
 ```
 CMD_SEND_TXT_MSG {
   code: byte,   // constant 2
-  attempt_and_type: byte,
+  attempt_and_type: byte,     // for now, values: 0..3 (attempt number)
+  sender_timestamp: uint32,
   pubkey_prefix: bytes(6),     // just first 6 bytes of recipient contact's public key
   text: varchar    // remainder of frame  
 }
