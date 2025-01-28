@@ -50,3 +50,14 @@ CMD_SEND_CHANNEL_TXT_MSG (3)
 
 App sends to radio to send flood-mode text message to a channel.  Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
 
+## Push Notifications
+
+These can be pushed to the app at any time:
+* PUSH_CODE_ADVERT (0x80)  - sent when a new advertisement packet was received. Includes 32-byte public key of node. (for full details, repeat the contacts sync flow described with the CMD_GET_CONTACTS request, ideally passing 'since' param)
+* PUSH_CODE_PATH_UPDATED (0x81)  - sent when a contact has received a new path. Includes 32-byte public key of node. (trigger contacts sync flow, as above)
+* PUSH_CODE_SEND_CONFIRMED (0x82)  - sent when a matching message ACK is received. Includes 32-byte ACK code, and 32-byte round-trip time in milliseconds.
+* PUSH_CODE_MSG_WAITING (0x83)  - sent when a new text message has been received. App should trigger the flow mentioned with the CMD_SYNC_NEXT_MESSAGE request.
+
+
+
+
