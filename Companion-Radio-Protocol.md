@@ -109,8 +109,10 @@ RESP_CODE_CONTACT {
   flags: byte,
   out_path_len: signed-byte,
   out_path: bytes(64),
-  name: chars(32),    // null terminated
+  adv_name: chars(32),    // advertised  name (null terminated)
   last_advert: uint32,
+  adv_lat: int32,    // advertised latitude * 1E6
+  adv_lon: int32,    // advertised longitude * 1E6
   lastmod: uint32     // used for next 'since' param to CMD_GET_CONTACTS
 }
 ```
@@ -144,8 +146,10 @@ CMD_ADD_UPDATE_CONTACT {
   flags: byte,
   out_path_len: signed-byte,
   out_path: bytes(64),
-  name: chars(32),    // null terminated
+  adv_name: chars(32),    // null terminated
   last_advert: uint32
+  (optional) adv_lat: int32,    // advertised latitude * 1E6
+  (optional) adv_lon: int32,    // advertised longitude * 1E6
 }
 ```
 
