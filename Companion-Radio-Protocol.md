@@ -190,3 +190,16 @@ RESP_CODE_CONTACT_MSG_RECV {
   text: varchar    // remainder of frame  
 }
 ```
+
+## Constants
+
+_adv_type:_
+ADV_TYPE_NONE        = 0
+ADV_TYPE_CHAT        = 1
+ADV_TYPE_REPEATER    = 2
+ADV_TYPE_ROOM        = 3
+
+_txt_type:_
+TXT_TYPE_PLAIN         = 0    // a plain text message
+TXT_TYPE_CLI_DATA      = 1    // a CLI command
+TXT_TYPE_SIGNED_PLAIN  = 2    // plain text, signed by sender
