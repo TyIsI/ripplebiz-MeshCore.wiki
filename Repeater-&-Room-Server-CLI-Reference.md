@@ -2,10 +2,24 @@ You can configure both Repeater and Room Server devices either via Serial (and t
 
 ## Serial-only commands:
 
-`set freq {frequency}     `
+```
+set freq {frequency}
+```
 example:
-`set freq 915.8`
+```
+set freq 915.8
+```
 
-`time {epoch-secs}`
+```
+time {epoch-secs}
+```
 example:
-`time 1738242833`
+```
+time 1738242833
+```
+
+## Commands via Serial or T-Deck UI
+
+```
+advert
+```
