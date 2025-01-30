@@ -10,7 +10,7 @@ example:
 set freq 915.8
 ```
 
-***
+.
 
 ```
 time {epoch-secs}
