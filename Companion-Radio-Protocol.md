@@ -168,7 +168,8 @@ CMD_SEND_TXT_MSG {
 RESP_CODE_SENT {
   code: byte,   // constant 6
   type: byte,    // how it was sent: 1 = flood, 0 = direct
-  expected_ack_code: bytes(4)
+  expected_ack_code: bytes(4),
+  suggested_timeout: uint32   // estimated round-trip timeout, in milliseconds
 }
 ```
 
