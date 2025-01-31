@@ -83,6 +83,10 @@ RESP_CODE_SELF_INFO {
   reserved2: byte,
   public_key: bytes(32),
   device_loc: bytes(12),   // future (not used as yet)
+  radio_freq: uint32,    // freq * 1000
+  radio_bw: uint32,      // bandwidth(kz) * 1000
+  radio_sf: byte,        // spreading factor
+  radio_cr: byte,        // coding rate
   name: varchar   // remainder of frame
 }
 ```
