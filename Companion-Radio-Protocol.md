@@ -54,6 +54,10 @@ CMD_SEND_CHANNEL_TXT_MSG (3)
 
 App sends to radio to send flood-mode text message to a channel.  Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
 
+CMD_SET_RADIO_PARAMS (11)
+
+App send to radio to save new radio parameters to its storage. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1). NOTE: radio will need to reboot to apply the changes.
+
 ## Push Notifications
 
 These can be pushed to the app at any time:
@@ -84,7 +88,7 @@ RESP_CODE_SELF_INFO {
   public_key: bytes(32),
   device_loc: bytes(12),   // future (not used as yet)
   radio_freq: uint32,    // freq * 1000
-  radio_bw: uint32,      // bandwidth(kz) * 1000
+  radio_bw: uint32,      // bandwidth(khz) * 1000
   radio_sf: byte,        // spreading factor
   radio_cr: byte,        // coding rate
   name: varchar   // remainder of frame
@@ -193,6 +197,16 @@ RESP_CODE_CONTACT_MSG_RECV {
   txt_type: byte,     // one of TXT_TYPE_*  (0 = plain)
   sender_timestamp: uint32,
   text: varchar    // remainder of frame  
+}
+```
+
+```
+CMD_SET_RADIO_PARAMS {
+  code: byte,   // constant 11
+  radio_freq: uint32,    // freq * 1000
+  radio_bw: uint32,      // bandwidth(khz) * 1000
+  radio_sf: byte,        // spreading factor
+  radio_cr: byte         // coding rate
 }
 ```
 
