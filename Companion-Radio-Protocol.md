@@ -121,7 +121,14 @@ RESP_CODE_CONTACT {
   last_advert: uint32,
   adv_lat: int32,    // advertised latitude * 1E6
   adv_lon: int32,    // advertised longitude * 1E6
-  lastmod: uint32     // used for next 'since' param to CMD_GET_CONTACTS
+  lastmod: uint32
+}
+```
+
+```
+RESP_CODE_END_OF_CONTACTS {
+  code: byte,     // constant 4
+  most_recent_lastmod: uint32     // used this for next 'since' param to CMD_GET_CONTACTS
 }
 ```
 
