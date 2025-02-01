@@ -42,6 +42,11 @@ set af {air-time-factor}
 Sets the air-time-factor.
 
 ```
+set tx {tx-power-dbm}
+```
+Sets LoRa transmit power in dBm.
+
+```
 set name {name}
 ```
 Sets the advertisement name.
