@@ -56,7 +56,11 @@ App sends to radio to send flood-mode text message to a channel.  Responds with 
 
 CMD_SET_RADIO_PARAMS (11)
 
-App send to radio to save new radio parameters to its storage. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1). NOTE: radio will need to reboot to apply the changes.
+App sends to radio to save new radio parameters to its storage. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1). NOTE: radio will need to reboot to apply the changes.
+
+CMD_SET_RADIO_TX_POWER (12)
+
+App sends to radio to set the radio TX power level. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1). NOTE: radio will need to reboot to apply the changes.
 
 ## Push Notifications
 
@@ -83,8 +87,8 @@ CMD_APP_START {
 RESP_CODE_SELF_INFO {
   code: byte,   // constant: 5
   type: byte,   // one of ADV_TYPE_*
-  reserved1: byte,
-  reserved2: byte,
+  tx_power_dbm: byte    // current TX power, in dBm
+  max_tx_power: byte,     // max TX power radio supports
   public_key: bytes(32),
   device_loc: bytes(12),   // future (not used as yet)
   radio_freq: uint32,    // freq * 1000
@@ -214,6 +218,13 @@ CMD_SET_RADIO_PARAMS {
   radio_bw: uint32,      // bandwidth(khz) * 1000
   radio_sf: byte,        // spreading factor
   radio_cr: byte         // coding rate
+}
+```
+
+```
+CMD_SET_RADIO_TX_POWER {
+  code: byte,   // constant 12
+  tx_power_dbm: byte    // TX power, in dBm
 }
 ```
 
