@@ -42,11 +42,6 @@ set af {air-time-factor}
 Sets the air-time-factor.
 
 ```
-set rxdelay {rx-delay-base}
-```
-Sets the RX delay base term. (0 = off, default: 10.0)
-
-```
 set tx {tx-power-dbm}
 ```
 Sets LoRa transmit power in dBm. (reboot to apply)
