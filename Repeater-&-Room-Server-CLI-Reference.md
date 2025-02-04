@@ -47,6 +47,11 @@ set tx {tx-power-dbm}
 Sets LoRa transmit power in dBm. (reboot to apply)
 
 ```
+set repeat {on|off}
+```
+Enables or disables the repeater role for this node.
+
+```
 set name {name}
 ```
 Sets the advertisement name.
