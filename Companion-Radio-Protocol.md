@@ -24,7 +24,7 @@ The app sends this request to sync the contacts list. Optionally can encode a 32
 
 CMD_GET_DEVICE_TIME (5)
 
-App sends this to receive the clock (as epoch secs, UTC) on the device. Responds with RESP_CODE_OK(0) + 32-bit unsigned value.
+App sends this to receive the clock (as epoch secs, UTC) on the device. Responds with RESP_CODE_CURR_TIME(9) + 32-bit unsigned value.
 
 CMD_SET_DEVICE_TIME (6)
 
@@ -139,6 +139,13 @@ RESP_CODE_END_OF_CONTACTS {
 ```
 CMD_SET_DEVICE_TIME {
   code: byte,   // constant 6
+  epoch_secs: uint32
+}
+```
+
+```
+RESP_CODE_CURR_TIME {
+  code: byte,   // constant 9
   epoch_secs: uint32
 }
 ```
