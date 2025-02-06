@@ -40,7 +40,7 @@ App sends to update the name for this node, as used in the advertisement packets
 
 CMD_SYNC_NEXT_MESSAGE (10)
 
-App sends to get the next text message from the radio's message queue. (these can queue up even while the app is disconnected) If queue is empty, there is no response. Otherwise, either a RESP_CODE_CONTACT_MSG_RECV(7) or RESP_CODE_CHANNEL_MSG_RECV(8) is returned. After processing these, the app would typically send another CMD_SYNC_NEXT_MESSAGE request to pull the next from queue, etc. Also, app should send this request upon getting the _push_ notification PUSH_CODE_MSG_WAITING(0x83).
+App sends to get the next text message from the radio's message queue. (these can queue up even while the app is disconnected) If queue is empty, replies with RESP_CODE_NO_MORE_MESSAGES(10). Otherwise, either a RESP_CODE_CONTACT_MSG_RECV(7) or RESP_CODE_CHANNEL_MSG_RECV(8) is returned. After processing these, the app would typically send another CMD_SYNC_NEXT_MESSAGE request to pull the next from queue, etc. Also, app should send this request upon getting the _push_ notification PUSH_CODE_MSG_WAITING(0x83).
 
 CMD_ADD_UPDATE_CONTACT (9)
 
