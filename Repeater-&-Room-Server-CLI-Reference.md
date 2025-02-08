@@ -13,6 +13,11 @@ time {epoch-secs}
 ```
 example:  time 1738242833
 
+```
+erase
+```
+Completely erases the device's local file system.
+
 
 ## Commands via Serial or T-Deck UI
 
