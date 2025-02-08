@@ -62,6 +62,10 @@ CMD_SET_RADIO_TX_POWER (12)
 
 App sends to radio to set the radio TX power level. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1). NOTE: radio will need to reboot to apply the changes.
 
+CMD_RESET_PATH (13)
+
+App sends to radio along with the public key of the contact, to reset the out_path. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
+
 ## Push Notifications
 
 These can be pushed to the app at any time:
@@ -176,6 +180,13 @@ CMD_ADD_UPDATE_CONTACT {
   last_advert: uint32
   (optional) adv_lat: int32,    // advertised latitude * 1E6
   (optional) adv_lon: int32,    // advertised longitude * 1E6
+}
+```
+
+```
+CMD_RESET_PATH {
+  code: byte,    // constant 13
+  public_key: bytes(32)
 }
 ```
 
