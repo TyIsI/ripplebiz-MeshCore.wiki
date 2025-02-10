@@ -62,6 +62,11 @@ set advert.interval {minutes}
 Sets the timer interval in minutes to send a local (zero-hop) advertisement packet. Set to 0 to disable.
 
 ```
+set guest.password {guess-password}
+```
+Sets/updates the guest password. (for repeaters, guest logins can send the 'Get Stats' request)
+
+```
 set name {name}
 ```
 Sets the advertisement name.
