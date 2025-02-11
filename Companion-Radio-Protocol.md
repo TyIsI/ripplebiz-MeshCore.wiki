@@ -38,6 +38,10 @@ CMD_SET_ADVERT_NAME (8)
 
 App sends to update the name for this node, as used in the advertisement packets. Request includes the new name (remainder of frame). Responds with RESP_CODE_OK(0)
 
+CMD_SET_ADVERT_LATLON (14)
+
+App sends to update the lat/lon for this node, as used in the advertisement packets. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
+
 CMD_SYNC_NEXT_MESSAGE (10)
 
 App sends to get the next text message from the radio's message queue. (these can queue up even while the app is disconnected) If queue is empty, replies with RESP_CODE_NO_MORE_MESSAGES(10). Otherwise, either a RESP_CODE_CONTACT_MSG_RECV(7) or RESP_CODE_CHANNEL_MSG_RECV(8) is returned. After processing these, the app would typically send another CMD_SYNC_NEXT_MESSAGE request to pull the next from queue, etc. Also, app should send this request upon getting the _push_ notification PUSH_CODE_MSG_WAITING(0x83).
@@ -165,6 +169,15 @@ CMD_SEND_SELF_ADVERT {
 CMD_SET_ADVERT_NAME {
   code: byte,   // constant 8
   name: varchar   // remainder of frame
+}
+```
+
+```
+CMD_SET_ADVERT_LATLON {
+  code: byte,    // constant 14
+  adv_lat: int32,    // latitude * 1E6
+  adv_lon: int32,    // longitude * 1E6
+  adv_alt: int32   // OPTIONAL (for future support)
 }
 ```
 
