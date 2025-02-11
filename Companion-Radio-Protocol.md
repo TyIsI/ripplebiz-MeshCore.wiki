@@ -50,6 +50,10 @@ CMD_ADD_UPDATE_CONTACT (9)
 
 App sends this either to modify a contact or add a new one. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
 
+CMD_REMOVE_CONTACT (15)
+
+App sends this to remove a contact (app provides public key of contact). Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
+
 CMD_SEND_TXT_MSG (2)
 
 App sends to radio for a text message send to a given contact. (DM) Responds with RESP_CODE_SENT(6) + a 32-bit 'expected ACK' code, or RESP_CODE_ERR(1)
@@ -193,6 +197,13 @@ CMD_ADD_UPDATE_CONTACT {
   last_advert: uint32
   (optional) adv_lat: int32,    // advertised latitude * 1E6
   (optional) adv_lon: int32,    // advertised longitude * 1E6
+}
+```
+
+```
+CMD_REMOVE_CONTACT { 
+  code: byte,   // constant 15
+  public_key: bytes(32)
 }
 ```
 
