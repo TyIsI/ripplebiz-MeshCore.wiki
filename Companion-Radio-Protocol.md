@@ -102,7 +102,9 @@ RESP_CODE_SELF_INFO {
   tx_power_dbm: byte    // current TX power, in dBm
   max_tx_power: byte,     // max TX power radio supports
   public_key: bytes(32),
-  device_loc: bytes(12),   // future (not used as yet)
+  adv_lat: int32,   // advert latitude * 1E6
+  adv_lon: int32,   // advert longitude * 1E6
+  reserved: int32,
   radio_freq: uint32,    // freq * 1000
   radio_bw: uint32,      // bandwidth(khz) * 1000
   radio_sf: byte,        // spreading factor
