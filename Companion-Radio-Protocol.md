@@ -228,6 +228,16 @@ CMD_SEND_TXT_MSG {
 ```
 
 ```
+CMD_SEND_CHANNEL_TXT_MSG {
+  code: byte,   // constant 3
+  txt_type: byte,     // one of TXT_TYPE_*  (0 = plain)
+  channel_idx: byte,     // reserved (0 for 'public')
+  sender_timestamp: uint32,
+  text: varchar    // remainder of frame
+}
+```
+
+```
 RESP_CODE_SENT {
   code: byte,   // constant 6
   type: byte,    // how it was sent: 1 = flood, 0 = direct
@@ -248,6 +258,17 @@ PUSH_CODE_SEND_CONFIRMED {
 RESP_CODE_CONTACT_MSG_RECV {
   code: byte,   // constant 7
   pubkey_prefix: bytes(6),     // just first 6 bytes of sender's public key
+  path_len: byte,     // 0xFF if was sent direct, otherwise hop count for flood-mode
+  txt_type: byte,     // one of TXT_TYPE_*  (0 = plain)
+  sender_timestamp: uint32,
+  text: varchar    // remainder of frame  
+}
+```
+
+```
+RESP_CODE_CHANNEL_MSG_RECV {
+  code: byte,   // constant 8
+  channel_idx: byte,   // reserved (0 for now, ie. 'public')
   path_len: byte,     // 0xFF if was sent direct, otherwise hop count for flood-mode
   txt_type: byte,     // one of TXT_TYPE_*  (0 = plain)
   sender_timestamp: uint32,
