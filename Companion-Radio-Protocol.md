@@ -58,6 +58,14 @@ App sends this to remove a contact (app provides public key of contact). Respond
 
 App sends this to share a contact by zero-hop sending original advert packet (app provides public key of contact). Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
 
+**CMD_EXPORT_CONTACT** (17)
+
+(This is for 'business card' support) App sends this to obtain the last raw advert for given contact (pub key follows), OR if no contact specified creates a NEW advert for THIS node. Responds with either RESP_CODE_EXPORT_CONTACT(11) or RESP_CODE_ERR(1)
+
+**CMD_IMPORT_CONTACT** (18)
+
+App sends this (followed by bytes obtained by CMD_EXPORT_CONTACT) to manually import a contact (usually via a 'business card' exchange). Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1), if successful will then result in PUSH_CODE_ADVERT as if receiving an advert (typically, then trigger the contacts sync as usual to update contacts list)
+
 **CMD_SEND_TXT_MSG** (2)
 
 App sends to radio for a text message send to a given contact. (DM) Responds with RESP_CODE_SENT(6) + a 32-bit 'expected ACK' code, or RESP_CODE_ERR(1)
@@ -217,6 +225,27 @@ CMD_REMOVE_CONTACT {
 CMD_SHARE_CONTACT { 
   code: byte,   // constant 16
   public_key: bytes(32)
+}
+```
+
+```
+CMD_EXPORT_CONTACT {
+  code: byte,   // constant 17
+  (optional) public_key: bytes(32)   // public key of contact (if omitted, export SELF)
+}
+```
+
+```
+RESP_CODE_EXPORT_CONTACT {
+  code: byte,   // constant 11
+  card_data: bytes   // remainder of frame. ('business card' format as: "meshcore://{hex(card_data)}" )
+}
+```
+
+```
+CMD_IMPORT_CONTACT {
+  code: byte,   // constant 18
+  card_data: bytes   // remainder of frame.
 }
 ```
 
