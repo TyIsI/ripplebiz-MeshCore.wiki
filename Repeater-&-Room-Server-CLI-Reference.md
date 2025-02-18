@@ -18,6 +18,11 @@ erase
 ```
 Completely erases the device's local file system.
 
+```
+log
+```
+Show complete packet log contents.
+
 
 ## Commands via Serial or T-Deck UI
 
@@ -80,6 +85,21 @@ Sets the advertisement map latitude. (decimal degrees)
 set lon {longitude}
 ```
 Sets the advertisement map longitude. (decimal degrees)
+
+```
+log start
+```
+Starts packet logging to file system.
+
+```
+log stop
+```
+Stops packet logging to file system.
+
+```
+log erase
+```
+Erases the packet logs from file system.
 
 ```
 ver
