@@ -14,6 +14,10 @@ The companion radio essentially takes the 'server' role, and just responds to re
 
 ## App Commands/Requests
 
+**CMD_DEVICE_QEURY** (22)
+
+This should be first command app sends after establishing connection. Radio responds with RESP_CODE_DEVICE_INFO(13)
+
 **CMD_APP_START** (1)
 
 The app start command should be the _first_ request the app sends to the radio. The radio should respond with a RESP_CODE_SELF_INFO(5)
@@ -109,6 +113,23 @@ These can be pushed to the app at any time:
 ## Frame Formats/Structures
 
 NOTE: all uint32 values are Little Endian!
+
+```
+CMD_DEVICE_QEURY {
+  code: byte,     // constant: 22
+  app_target_ver: byte   // version of serial protocol the app understands
+}
+```
+
+```
+RESP_CODE_DEVICE_INFO {
+  code: byte,     // constant: 13
+  firmware_ver: byte,
+  reserved: bytes(6),
+  firmware_build_date: chars(12),    // ASCII-null terminated, eg. "19 Feb 2025"
+  manufacturer_model: varchar     // remainder of frame
+}
+```
 
 ```
 CMD_APP_START {
