@@ -66,6 +66,18 @@ App sends this to share a contact by zero-hop sending original advert packet (ap
 
 App sends this (followed by bytes obtained by CMD_EXPORT_CONTACT) to manually import a contact (usually via a 'business card' exchange). Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1), if successful will then result in PUSH_CODE_ADVERT as if receiving an advert (typically, then trigger the contacts sync as usual to update contacts list)
 
+**CMD_REBOOT** (19)
+
+App sends this (followed by text 'reboot') to cause the companion device to reboot. (does not respond)
+
+**CMD_GET_BATTERY_VOLTAGE** (20)
+
+App sends to get the device's battery milli volts. Responds with RESP_CODE_BATTERY_VOLTAGE(12).
+
+**CMD_SET_TUNING_PARAMS** (21)
+
+App sends to set various 'tuning' parameters. Responds with RESP_CODE_OK(0)
+
 **CMD_SEND_TXT_MSG** (2)
 
 App sends to radio for a text message send to a given contact. (DM) Responds with RESP_CODE_SENT(6) + a 32-bit 'expected ACK' code, or RESP_CODE_ERR(1)
@@ -330,6 +342,23 @@ CMD_SET_RADIO_PARAMS {
 CMD_SET_RADIO_TX_POWER {
   code: byte,   // constant 12
   tx_power_dbm: byte    // TX power, in dBm
+}
+```
+
+```
+CMD_SET_TUNING_PARAMS {
+  code: byte,   // constant 21
+  rxdelay_base: uint32,    // rxdelay * 1000
+  airtime_factor: uint32   // airtime factor * 1000
+  reserved1: uint32,   // set to zero
+  reserved2: uint32    // set to zero
+}
+```
+
+```
+RESP_CODE_BATTERY_VOLTAGE {
+  code: byte,    // constant 12
+  milli_volts: uint16
 }
 ```
 
