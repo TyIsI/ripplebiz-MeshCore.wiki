@@ -263,7 +263,7 @@ CMD_SEND_TXT_MSG {
   attempt: byte,     // values: 0..3 (attempt number)
   sender_timestamp: uint32,
   pubkey_prefix: bytes(6),     // just first 6 bytes of recipient contact's public key
-  text: varchar    // remainder of frame  
+  text: varchar    // remainder of frame  (max length: 160 bytes)
 }
 ```
 
@@ -273,7 +273,7 @@ CMD_SEND_CHANNEL_TXT_MSG {
   txt_type: byte,     // one of TXT_TYPE_*  (0 = plain)
   channel_idx: byte,     // reserved (0 for 'public')
   sender_timestamp: uint32,
-  text: varchar    // remainder of frame
+  text: varchar    // remainder of frame. (max length: 160 - len(advert_name) - 2 )
 }
 ```
 
