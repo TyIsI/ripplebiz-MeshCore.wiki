@@ -102,6 +102,10 @@ App sends to radio to set the radio TX power level. Responds with either RESP_CO
 
 App sends to radio along with the public key of the contact, to reset the out_path. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
 
+**CMD_SEND_RAW_DATA** (25)
+
+App sends to radio to transmit a packet with PAYLOAD_TYPE_RAW_CUSTOM with given payload and path. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
+
 ## Push Notifications
 
 These can be pushed to the app at any time:
@@ -109,6 +113,7 @@ These can be pushed to the app at any time:
 * PUSH_CODE_PATH_UPDATED (0x81)  - sent when a contact has received a new path. Includes 32-byte public key of node. (trigger contacts sync flow, as above)
 * PUSH_CODE_SEND_CONFIRMED (0x82)  - sent when a matching message ACK is received. Includes 32-bit ACK code, and 32-bit round-trip time in milliseconds.
 * PUSH_CODE_MSG_WAITING (0x83)  - sent when a new text message has been received. App should trigger the flow mentioned with the CMD_SYNC_NEXT_MESSAGE request.
+* PUSH_CODE_RAW_DATA (0x84)  - sent when a packet with PAYLOAD_TYPE_RAW_CUSTOM is received. (direct)
 
 ## Frame Formats/Structures
 
@@ -380,6 +385,25 @@ CMD_SET_TUNING_PARAMS {
 RESP_CODE_BATTERY_VOLTAGE {
   code: byte,    // constant 12
   milli_volts: uint16
+}
+```
+
+```
+CMD_SEND_RAW_DATA {
+  code: byte,    // constant 25
+  path_len: byte,
+  path: bytes(path_len),   // variable len
+  payload: bytes    // remainder of frame
+}
+```
+
+```
+PUSH_CODE_RAW_DATA {
+  code: byte,    // constant 0x84
+  SNR_mult_4: signed-byte,     // SNR * 4
+  RSSI: signed-byte,
+  reserved: byte,     // constant 0xFF
+  payload: bytes     // remainder of frame
 }
 ```
 
