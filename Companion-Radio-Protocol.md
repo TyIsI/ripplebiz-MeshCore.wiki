@@ -421,7 +421,7 @@ PUSH_CODE_RAW_DATA {
 CMD_SEND_LOGIN {
   code: byte,    // constant 26
   pub_key: bytes(32),     // id of repeater or room server
-  password: varchar     // remainder of frame
+  password: varchar     // remainder of frame (max 15 bytes)
 }
 ```
 
