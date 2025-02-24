@@ -106,6 +106,10 @@ App sends to radio along with the public key of the contact, to reset the out_pa
 
 App sends to radio to transmit a packet with PAYLOAD_TYPE_RAW_CUSTOM with given payload and path. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1)
 
+**CMD_SEND_LOGIN** (26)
+
+App sends to radio to send a login request to a repeater or room server. Responds with RESP_CODE_SENT(6) (along with estimated timeout) or RESP_CODE_ERR(1). When response is received, PUSH_CODE_LOGIN_SUCCESS(0x85) or PUSH_CODE_LOGIN_FAIL(0x86) is sent to app. Login fail is usually just a timeout, at present.
+
 ## Push Notifications
 
 These can be pushed to the app at any time:
@@ -114,6 +118,8 @@ These can be pushed to the app at any time:
 * PUSH_CODE_SEND_CONFIRMED (0x82)  - sent when a matching message ACK is received. Includes 32-bit ACK code, and 32-bit round-trip time in milliseconds.
 * PUSH_CODE_MSG_WAITING (0x83)  - sent when a new text message has been received. App should trigger the flow mentioned with the CMD_SYNC_NEXT_MESSAGE request.
 * PUSH_CODE_RAW_DATA (0x84)  - sent when a packet with PAYLOAD_TYPE_RAW_CUSTOM is received. (direct)
+* PUSH_CODE_LOGIN_SUCCESS (0x85)  - sent when a successful login response is received.
+* PUSH_CODE_LOGIN_FAIL (0x86)  - sent when a login fail response is received.
 
 ## Frame Formats/Structures
 
@@ -404,6 +410,14 @@ PUSH_CODE_RAW_DATA {
   RSSI: signed-byte,
   reserved: byte,     // constant 0xFF
   payload: bytes     // remainder of frame
+}
+```
+
+```
+CMD_SEND_LOGIN {
+  code: byte,    // constant 26
+  pub_key: bytes(32),     // id of repeater or room server
+  password: varchar     // remainder of frame
 }
 ```
 
