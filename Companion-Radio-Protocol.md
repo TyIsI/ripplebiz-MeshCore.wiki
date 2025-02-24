@@ -110,6 +110,10 @@ App sends to radio to transmit a packet with PAYLOAD_TYPE_RAW_CUSTOM with given 
 
 App sends to radio to send a login request to a repeater or room server. Responds with RESP_CODE_SENT(6) (along with estimated timeout) or RESP_CODE_ERR(1). When response is received, PUSH_CODE_LOGIN_SUCCESS(0x85) or PUSH_CODE_LOGIN_FAIL(0x86) is sent to app. Login fail is usually just a timeout, at present.
 
+**CMD_SEND_STATUS_REQ** (27)
+
+App sends to radio to send a status request to a repeater or sensor. Responds with RESP_CODE_SENT(6) (along with estimated timeout) or RESP_CODE_ERR(1). When response is received, PUSH_CODE_STATUS_RESPONSE(0x87) is sent to app.
+
 ## Push Notifications
 
 These can be pushed to the app at any time:
@@ -420,6 +424,22 @@ CMD_SEND_LOGIN {
   password: varchar     // remainder of frame
 }
 ```
+
+```
+CMD_SEND_STATUS_REQ {
+  code: byte,    // constant 27
+  pub_key: bytes(32)     // id of repeater or sensor
+}
+```
+
+```
+PUSH_CODE_STATUS_RESPONSE {
+  code: byte,    // constant 0x87
+  pub_key_prefix: bytes(6),     // public key prefix (first 6 bytes)
+  status_data:   bytes     // remainder of frame
+}
+```
+
 
 ## Constants
 
