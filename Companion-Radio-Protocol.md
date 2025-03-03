@@ -142,7 +142,8 @@ RESP_CODE_DEVICE_INFO {
   firmware_ver: byte,
   reserved: bytes(6),
   firmware_build_date: chars(12),    // ASCII-null terminated, eg. "19 Feb 2025"
-  manufacturer_model: varchar     // remainder of frame
+  manufacturer_model: chars(40),     // ASCII-null terminated
+  semantic_version: chars(20)        // ASCII-null terminated
 }
 ```
 
