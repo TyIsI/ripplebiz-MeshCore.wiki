@@ -87,6 +87,11 @@ set lon {longitude}
 Sets the advertisement map longitude. (decimal degrees)
 
 ```
+set radio {freq},{bw},{sf},{cr}
+```
+Sets completely new radio params, and saves to preferences. Requires a "reboot" command to apply.
+
+```
 log start
 ```
 Starts packet logging to file system.
