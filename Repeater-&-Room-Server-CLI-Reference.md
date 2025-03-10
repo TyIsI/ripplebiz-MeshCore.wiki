@@ -62,6 +62,11 @@ set repeat {on|off}
 Enables or disables the repeater role for this node.
 
 ```
+set flood.max {max-hops}
+```
+Sets the maximum number of hops of inbound flood packet (if >= max, packet is not forwarded)
+
+```
 set advert.interval {minutes}
 ```
 Sets the timer interval in minutes to send a local (zero-hop) advertisement packet. Set to 0 to disable.
