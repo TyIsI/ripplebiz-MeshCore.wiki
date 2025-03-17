@@ -114,6 +114,10 @@ App sends to radio to send a login request to a repeater or room server. Respond
 
 App sends to radio to send a status request to a repeater or sensor. Responds with RESP_CODE_SENT(6) (along with estimated timeout) or RESP_CODE_ERR(1). When response is received, PUSH_CODE_STATUS_RESPONSE(0x87) is sent to app.
 
+**CMD_SEND_TRACE_PATH** (36)
+
+App sends to radio to initiate a TRACE packet to follow a given path, and collect SNR data. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1). App provides a random 32-bit 'tag', which is reflected in the received TRACE packet, via a PUSH_CODE_TRACE_DATA.
+
 ## Push Notifications
 
 These can be pushed to the app at any time:
@@ -124,6 +128,7 @@ These can be pushed to the app at any time:
 * PUSH_CODE_RAW_DATA (0x84)  - sent when a packet with PAYLOAD_TYPE_RAW_CUSTOM is received. (direct)
 * PUSH_CODE_LOGIN_SUCCESS (0x85)  - sent when a successful login response is received.
 * PUSH_CODE_LOGIN_FAIL (0x86)  - sent when a login fail response is received.
+* PUSH_CODE_TRACE_DATA (0x89)  - sent when a TRACE packet is received which has reached end of its given path.
 
 ## Frame Formats/Structures
 
@@ -446,6 +451,29 @@ PUSH_CODE_STATUS_RESPONSE {
   code: byte,    // constant 0x87
   pub_key_prefix: bytes(6),     // public key prefix (first 6 bytes)
   status_data:   bytes     // remainder of frame
+}
+```
+
+```
+CMD_SEND_TRACE_PATH {
+  code: byte,    // constant 36
+  tag: int32,         // random set by initiator tag
+  auth_code: int32,   // optional: something to authenticate this TRACE
+  flags: byte,      // zero for now
+  path: bytes      // remainder of frame, the hashes of path for this TRACE to follow
+}
+```
+
+```
+PUSH_CODE_TRACE_DATA {
+  code: byte,    // constant 0x89
+  reserved: byte,    // zero
+  path_len: byte,
+  flags: byte,    // zero for now
+  tag: int32,
+  auth_code: int32,
+  path_hashes:  bytes(path_len),   // variable len
+  path_snrs: bytes(path_len+1)    // variable len (last byte is SNR for LAST hop to this node)
 }
 ```
 
