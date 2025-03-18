@@ -477,6 +477,13 @@ PUSH_CODE_TRACE_DATA {
 }
 ```
 
+```
+RESP_CODE_ERR {
+  code: byte,     // constant: 1
+  err_code: byte
+}
+```
+
 
 ## Constants
 
@@ -490,3 +497,11 @@ _txt_type:_
 * TXT_TYPE_PLAIN         = 0    // a plain text message
 * TXT_TYPE_CLI_DATA      = 1    // a CLI command
 * TXT_TYPE_SIGNED_PLAIN  = 2    // plain text, signed by sender
+
+_err_code:_
+* ERR_CODE_UNSUPPORTED_CMD     = 1
+* ERR_CODE_NOT_FOUND           = 2
+* ERR_CODE_TABLE_FULL          = 3
+* ERR_CODE_BAD_STATE           = 4
+* ERR_CODE_FILE_IO_ERROR       = 5
+* ERR_CODE_ILLEGAL_ARG         = 6
