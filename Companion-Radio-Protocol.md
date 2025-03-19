@@ -116,7 +116,7 @@ App sends to radio to send a status request to a repeater or sensor. Responds wi
 
 **CMD_SEND_TRACE_PATH** (36)
 
-App sends to radio to initiate a TRACE packet to follow a given path, and collect SNR data. Responds with either RESP_CODE_OK(0) or RESP_CODE_ERR(1). App provides a random 32-bit 'tag', which is reflected in the received TRACE packet, via a PUSH_CODE_TRACE_DATA.
+App sends to radio to initiate a TRACE packet to follow a given path, and collect SNR data. Responds with either RESP_CODE_SENT(6) or RESP_CODE_ERR(1). App provides a random 32-bit 'tag', which is reflected in the received TRACE packet, via a PUSH_CODE_TRACE_DATA.
 
 ## Push Notifications
 
@@ -475,7 +475,7 @@ PUSH_CODE_TRACE_DATA {
   tag: int32,
   auth_code: int32,
   path_hashes:  bytes(path_len),   // variable len
-  path_snrs: bytes(path_len+1)    // variable len (last byte is SNR for LAST hop to this node)
+  path_snrs: bytes(path_len+1)    // variable len (last byte is SNR for LAST hop to this node) [each byte = SNR * 4]
 }
 ```
 
