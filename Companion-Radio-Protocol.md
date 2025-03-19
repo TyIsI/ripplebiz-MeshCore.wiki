@@ -145,7 +145,9 @@ CMD_DEVICE_QEURY {
 RESP_CODE_DEVICE_INFO {
   code: byte,     // constant: 13
   firmware_ver: byte,
-  reserved: bytes(6),
+  max_contacts_div_2: byte,     // ver 3+
+  max_channels: byte,           // ver 3+
+  ble_pin: uint32,              // ver 3+. (BLE pin code)
   firmware_build_date: chars(12),    // ASCII-null terminated, eg. "19 Feb 2025"
   manufacturer_model: chars(40),     // ASCII-null terminated
   semantic_version: chars(20)        // ASCII-null terminated
@@ -474,6 +476,13 @@ PUSH_CODE_TRACE_DATA {
   auth_code: int32,
   path_hashes:  bytes(path_len),   // variable len
   path_snrs: bytes(path_len+1)    // variable len (last byte is SNR for LAST hop to this node)
+}
+```
+
+```
+CMD_SET_DEVICE_PIN {
+  code: byte,    // constant 37
+  ble_pin: uint32
 }
 ```
 
