@@ -62,6 +62,11 @@ set repeat {on|off}
 Enables or disables the repeater role for this node.
 
 ```
+set allow.read.only {on|off}
+```
+(Room server) If 'on', then login in blank password will be allowed, but cannot Post to room. (just read only)
+
+```
 set flood.max {max-hops}
 ```
 Sets the maximum number of hops of inbound flood packet (if >= max, packet is not forwarded)
@@ -70,6 +75,11 @@ Sets the maximum number of hops of inbound flood packet (if >= max, packet is no
 set advert.interval {minutes}
 ```
 Sets the timer interval in minutes to send a local (zero-hop) advertisement packet. Set to 0 to disable.
+
+```
+set flood.advert.interval {hours}
+```
+Sets the timer interval in hours to send a flood advertisement packet. Set to 0 to disable.
 
 ```
 set guest.password {guess-password}
