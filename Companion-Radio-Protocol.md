@@ -129,6 +129,7 @@ These can be pushed to the app at any time:
 * PUSH_CODE_LOGIN_SUCCESS (0x85)  - sent when a successful login response is received.
 * PUSH_CODE_LOGIN_FAIL (0x86)  - sent when a login fail response is received.
 * PUSH_CODE_TRACE_DATA (0x89)  - sent when a TRACE packet is received which has reached end of its given path.
+* PUSH_CODE_NEW_ADVERT (0x8A)  - sent when manual_add_contacts=1 and a new contact advert is received. Same format as RESP_CODE_CONTACT.
 
 ## Frame Formats/Structures
 
