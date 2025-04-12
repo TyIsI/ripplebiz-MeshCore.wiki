@@ -78,9 +78,13 @@ App sends this (followed by text 'reboot') to cause the companion device to rebo
 
 App sends to get the device's battery milli volts. Responds with RESP_CODE_BATTERY_VOLTAGE(12).
 
-**CMD_SET_OTHER_PARAMS** (21)
+**CMD_SET_TUNING_PARAMS** (21)
 
-App sends to set various extra parameters. Responds with RESP_CODE_OK(0)
+App sends to set various 'tuning' parameters. Responds with RESP_CODE_OK(0)
+
+**CMD_SET_OTHER_PARAMS** (38)
+
+App sends to set various other parameters. Responds with RESP_CODE_OK(0)
 
 **CMD_SEND_TXT_MSG** (2)
 
@@ -392,12 +396,18 @@ CMD_SET_RADIO_TX_POWER {
 ```
 
 ```
-CMD_SET_OTHER_PARAMS {
+CMD_SET_TUNING_PARAMS {
   code: byte,   // constant 21
   rxdelay_base: uint32,    // rxdelay * 1000
   airtime_factor: uint32   // airtime factor * 1000
-  manual_add_contacts: byte,    // 0 or 1
-  reserved: bytes(7)    // set to zero
+  reserved: bytes(8)    // set to zero
+}
+```
+
+```
+CMD_SET_OTHER_PARAMS {
+  code: byte,   // constant 38
+  manual_add_contacts: byte    // 0 or 1
 }
 ```
 
