@@ -24,7 +24,7 @@ log
 Show complete packet log contents.
 
 
-## Commands via Serial or T-Deck UI
+## Commands via Serial or Remote
 
 ```
 advert
@@ -125,6 +125,11 @@ Erases the packet logs from file system.
 ver
 ```
 Shows the device version and firmware build date.
+
+```
+neighbors
+```
+(Repeater only) Shows a list of other repeater nodes heard via zero-hop adverts. Each line is {id-prefix-hex}:{timestamp}:{snr-times-4}
 
 
 ## Commands only via T-Deck
