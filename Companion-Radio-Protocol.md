@@ -122,6 +122,11 @@ App sends to radio to send a status request to a repeater or sensor. Responds wi
 
 App sends to radio to initiate a TRACE packet to follow a given path, and collect SNR data. Responds with either RESP_CODE_SENT(6) or RESP_CODE_ERR(1). App provides a random 32-bit 'tag', which is reflected in the received TRACE packet, via a PUSH_CODE_TRACE_DATA.
 
+**CMD_SEND_TELEMETRY_REQ** (39)
+
+App sends to radio to send a telemetry request to given node. Responds with RESP_CODE_SENT(6) (along with estimated timeout) or RESP_CODE_ERR(1). When telemetry is received, PUSH_CODE_TELEMETRY_RESPONSE(0x8B) is sent to app.
+
+
 ## Push Notifications
 
 These can be pushed to the app at any time:
@@ -132,8 +137,10 @@ These can be pushed to the app at any time:
 * PUSH_CODE_RAW_DATA (0x84)  - sent when a packet with PAYLOAD_TYPE_RAW_CUSTOM is received. (direct)
 * PUSH_CODE_LOGIN_SUCCESS (0x85)  - sent when a successful login response is received.
 * PUSH_CODE_LOGIN_FAIL (0x86)  - sent when a login fail response is received.
+* PUSH_CODE_STATUS_RESPONSE (0x87)  - sent when a status response is received.
 * PUSH_CODE_TRACE_DATA (0x89)  - sent when a TRACE packet is received which has reached end of its given path.
 * PUSH_CODE_NEW_ADVERT (0x8A)  - sent when manual_add_contacts=1 and a new contact advert is received. Same format as RESP_CODE_CONTACT.
+* PUSH_CODE_TELEMETRY_RESPONSE (0x8B)  - sent when a telemetry response is received.
 
 ## Frame Formats/Structures
 
@@ -463,8 +470,26 @@ CMD_SEND_STATUS_REQ {
 ```
 PUSH_CODE_STATUS_RESPONSE {
   code: byte,    // constant 0x87
+  reserved: byte,   // zero
   pub_key_prefix: bytes(6),     // public key prefix (first 6 bytes)
   status_data:   bytes     // remainder of frame
+}
+```
+
+```
+CMD_SEND_TELEMETRY_REQ {
+  code: byte,       // constant 39
+  reserved: bytes(3),   // zeroes
+  pub_key: bytes(32)     // id of destination node
+}
+```
+
+```
+PUSH_CODE_TELEMETRY_RESPONSE {
+  code: byte,    // constant 0x8B
+  reserved: byte,   // zero
+  pub_key_prefix: bytes(6),     // public key prefix (first 6 bytes)
+  LPP_sensor_data:   bytes     // remainder of frame
 }
 ```
 
