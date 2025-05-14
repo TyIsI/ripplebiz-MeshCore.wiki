@@ -131,6 +131,11 @@ neighbors
 ```
 (Repeater only) Shows a list of other repeater nodes heard via zero-hop adverts. Each line is {id-prefix-hex}:{timestamp}:{snr-times-4}
 
+```
+clear stats
+```
+Resets various stats counters to zero.
+
 
 ## Commands only via T-Deck
 ```
