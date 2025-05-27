@@ -72,6 +72,11 @@ set flood.max {max-hops}
 Sets the maximum number of hops of inbound flood packet (if >= max, packet is not forwarded)
 
 ```
+set int.thresh {db}
+```
+Sets the Interference Threshold (in DB). Default is 14. Set to 0 to disable channel interference detection.
+
+```
 set advert.interval {minutes}
 ```
 Sets the timer interval in minutes to send a local (zero-hop) advertisement packet. Set to 0 to disable.
