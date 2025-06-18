@@ -126,6 +126,18 @@ App sends to radio to initiate a TRACE packet to follow a given path, and collec
 
 App sends to radio to send a telemetry request to given node. Responds with RESP_CODE_SENT(6) (along with estimated timeout) or RESP_CODE_ERR(1). When telemetry is received, PUSH_CODE_TELEMETRY_RESPONSE(0x8B) is sent to app.
 
+**CMD_GET_CUSTOM_VARS** (40)
+
+App sends to radio to retrieve current state of ALL custom variables. Responds with RESP_CODE_CUSTOM_VARS(21) (along with comma separated name:value pairs as text).
+
+**CMD_SET_CUSTOM_VAR** (41)
+
+App sends to radio to set new state of a single custom variable, with name:value as text following the cmd code. Responds with ERR_CODE_ILLEGAL_ARG or RESP_CODE_OK.
+
+**CMD_GET_ADVERT_PATH** (42)
+
+App sends to radio to to query if the last advert path for a given contact is known. Responds with either RESP_CODE_ADVERT_PATH(22), or RESP_CODE_ERR if not found/known.
+
 
 ## Push Notifications
 
@@ -532,6 +544,22 @@ RESP_CODE_ERR {
 }
 ```
 
+```
+CMD_GET_ADVERT_PATH {
+  code: byte,    // constant: 42
+  reserved: byte,    // zero
+  pub_key: bytes(32)   // public key of contact being queried
+}
+```
+
+```
+RESP_CODE_ADVERT_PATH {
+  code: byte,     // constant: 22
+  reserved: bytes(4)    // zeroes
+  path_len: byte,
+  path:   bytes(path_len)
+}
+```
 
 ## Constants
 
