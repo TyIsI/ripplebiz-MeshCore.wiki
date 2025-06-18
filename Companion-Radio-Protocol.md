@@ -555,7 +555,7 @@ CMD_GET_ADVERT_PATH {
 ```
 RESP_CODE_ADVERT_PATH {
   code: byte,     // constant: 22
-  reserved: bytes(4)    // zeroes
+  recv_timestamp: uint32,    // by local clock
   path_len: byte,
   path:   bytes(path_len)
 }
