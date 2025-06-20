@@ -74,9 +74,9 @@ App sends this (followed by bytes obtained by CMD_EXPORT_CONTACT) to manually im
 
 App sends this (followed by text 'reboot') to cause the companion device to reboot. (does not respond)
 
-**CMD_GET_BATTERY_VOLTAGE** (20)
+**CMD_GET_BATT_AND_STORAGE** (20)
 
-App sends to get the device's battery milli volts. Responds with RESP_CODE_BATTERY_VOLTAGE(12).
+App sends to get the device's battery milli volts, and storage stats. Responds with RESP_CODE_BATT_AND_STORAGE(12).
 
 **CMD_SET_TUNING_PARAMS** (21)
 
@@ -433,9 +433,11 @@ CMD_SET_OTHER_PARAMS {
 ```
 
 ```
-RESP_CODE_BATTERY_VOLTAGE {
+RESP_CODE_BATT_AND_STORAGE {
   code: byte,    // constant 12
-  milli_volts: uint16
+  milli_volts: uint16,
+  used_kb: uint32,   // optional
+  total_kb: uint32   // optional (zero if unknown, or not supported)
 }
 ```
 
