@@ -429,7 +429,8 @@ CMD_SET_TUNING_PARAMS {
 CMD_SET_OTHER_PARAMS {
   code: byte,   // constant 38
   manual_add_contacts: byte,    // 0 or 1
-  telemetry_modes: byte.   // v5+. (optional)
+  telemetry_modes: byte      // v5+ (optional)
+  advert_loc_policy: byte    // v5+ (optional)
 }
 ```
 
