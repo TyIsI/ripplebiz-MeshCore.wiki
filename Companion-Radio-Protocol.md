@@ -196,7 +196,8 @@ RESP_CODE_SELF_INFO {
   public_key: bytes(32),
   adv_lat: int32,   // advert latitude * 1E6
   adv_lon: int32,   // advert longitude * 1E6
-  reserved: bytes(2),
+  reserved: byte,
+  advert_loc_policy: byte,    // 0 = don't share, 1 = share
   telemetry_modes: byte,    // bits: 0..1 = Base mode, bits: 2..3 = Location mode. (modes: 0 = DENY, 1 = apply contact.flags, 2 = ALLOW ALL)
   manual_add_contacts: byte,    // 0 or 1
   radio_freq: uint32,    // freq * 1000
